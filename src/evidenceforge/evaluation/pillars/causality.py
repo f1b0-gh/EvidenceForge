@@ -2578,6 +2578,15 @@ class CausalityScorer(DimensionScorer):
             checks.append(("username", member_name in member_field))
         else:
             for uf in ["TargetUserName", "SubjectUserName", "principal", "username"]:
+                # 4688 has no separate target account when its target SID is null.
+                if (
+                    uf == "TargetUserName"
+                    and trace.source_format == "windows_event_security"
+                    and f.get("EventID") == 4688
+                    and f.get("TargetUserName") == "-"
+                    and f.get("TargetUserSid") == "S-1-0-0"
+                ):
+                    continue
                 if uf in f and f[uf]:
                     if "smb_activity" in event.event_types:
                         server_side = trace.source_format in {

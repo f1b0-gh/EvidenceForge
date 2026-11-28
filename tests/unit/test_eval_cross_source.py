@@ -25,6 +25,8 @@
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+import pytest
+
 from evidenceforge.evaluation.context import EvaluationContext
 from evidenceforge.evaluation.parsers import ParsedRecord
 from evidenceforge.evaluation.pillars.causality import CausalityScorer
@@ -1648,6 +1650,42 @@ class TestBeaconProxyMatcher:
         )
 
         assert CausalityScorer()._check_indicators(event, trace)[0] == ("username", True)
+
+    @pytest.mark.parametrize(
+        ("target_name", "target_sid", "subject_name", "matches"),
+        [
+            ("-", "S-1-0-0", "operator01", True),
+            ("-", "S-1-0-0", "other", False),
+            ("other", "S-1-5-21-1-2-3-1002", "operator01", False),
+        ],
+    )
+    def test_process_indicator_with_unset_target_account(
+        self, target_name: str, target_sid: str, subject_name: str, matches: bool
+    ) -> None:
+        from evidenceforge.evaluation.storyline import ResolvedEvent
+
+        event = ResolvedEvent(
+            index=0,
+            time=T0,
+            actor="operator01",
+            system="WS-01",
+            system_ip=None,
+            activity="start process",
+            details={},
+            event_types=["process"],
+        )
+        trace = _record(
+            "windows_event_security",
+            {
+                "EventID": 4688,
+                "TargetUserName": target_name,
+                "TargetUserSid": target_sid,
+                "SubjectUserName": subject_name,
+            },
+            ts=T0,
+        )
+
+        assert ("username", matches) in CausalityScorer()._check_indicators(event, trace)
 
     def test_beacon_proxy_matcher_requires_expected_source_host(self):
         """Same C2 hostname from another host should not attach to this beacon step."""
