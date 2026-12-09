@@ -14,6 +14,8 @@
 
 Generate realistic synthetic security logs for cybersecurity threat hunting training and research.
 
+This fork also converts finalized Windows event XML into binary EVTX. Install the fork from source to use `eforge export-evtx`. From the fork checkout, run `uv sync --locked` and `uv run eforge export-evtx --help`. The guide covers accepted channels, output limits and verification. [EVTX export](docs/reference/evtx-export.md)
+
 For background on the project and why we built it, read our announcement:
 [Introducing EvidenceForge: synthetic security logs that don't look (as) fake](https://blog.talosintelligence.com/introducing-evidenceforge-synthetic-security-logs-that-dont-look-as-fake).
 

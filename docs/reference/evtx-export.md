@@ -1,5 +1,7 @@
 # Binary EVTX export
 
+This command is part of the f1b0-gh source distribution. Use the fork revision that introduced the exporter, or a descendant that includes it. [Exporter source and tests](https://github.com/f1b0-gh/EvidenceForge/commit/8a1d25daf0ce4757fb918a14f38582120c27be09)
+
 `eforge export-evtx SOURCE.xml DESTINATION.evtx` serializes finalized Windows
 Security or Sysmon XML events into a binary Windows Event Log file. Generate the
 normal EvidenceForge XML first, then export each host/channel separately:
