@@ -14,6 +14,8 @@
 
 Generate realistic synthetic security logs for cybersecurity threat hunting training and research.
 
+This fork also converts finalized Windows event XML into binary EVTX. Install the fork from source to use `eforge export-evtx`. From the fork checkout, run `uv sync --locked` and `uv run eforge export-evtx --help`. The guide covers accepted channels, output limits and verification. [EVTX export](docs/reference/evtx-export.md)
+
 For background on the project and why we built it, read our announcement:
 [Introducing EvidenceForge: synthetic security logs that don't look (as) fake](https://blog.talosintelligence.com/introducing-evidenceforge-synthetic-security-logs-that-dont-look-as-fake).
 
@@ -114,7 +116,7 @@ systems and sensors.
   valid but entirely invisible activity receives an actionable warning before users commit time
   and resources to a run.
 
-[See the complete changelog](CHANGELOG.md) for detailed release history.
+Read the notes for the upstream engine version used by this fork. [EvidenceForge v2.1.2](https://github.com/Cisco-Talos/EvidenceForge/releases/tag/v2.1.2)
 
 ## Supported Log Formats
 
@@ -348,10 +350,9 @@ coverage gate, coding conventions, and external-parser validation requirements.
 - [External Parser Validation](docs/external-parser-validation/README.md) — SOF-ELK and Splunk
   validation harnesses
 - [Architecture](docs/ARCHITECTURE.md) — Generation architecture and ownership contracts
-- [Changelog](CHANGELOG.md) — Release history
+- [Upstream v2.1.2 release notes](https://github.com/Cisco-Talos/EvidenceForge/releases/tag/v2.1.2)
 - [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), and
   [Code of Conduct](CODE_OF_CONDUCT.md) — Project contribution and security policies
-- [Agent Development Conventions](AGENTS.md) — Repository conventions for coding agents
 
 ## Contributing
 
