@@ -73,6 +73,7 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.sdist]
 exclude = [
     "/TODO.md",
+    "/CHANGELOG.md",
     "/docs/worklog",
     "/docs/design/architecture-reset-*.md",
     "/docs/design/PRD.md",

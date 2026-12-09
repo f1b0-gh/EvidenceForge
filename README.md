@@ -116,7 +116,7 @@ systems and sensors.
   valid but entirely invisible activity receives an actionable warning before users commit time
   and resources to a run.
 
-[See the complete changelog](CHANGELOG.md) for detailed release history.
+Read the notes for the upstream engine version used by this fork. [EvidenceForge v2.1.2](https://github.com/Cisco-Talos/EvidenceForge/releases/tag/v2.1.2)
 
 ## Supported Log Formats
 
@@ -350,10 +350,9 @@ coverage gate, coding conventions, and external-parser validation requirements.
 - [External Parser Validation](docs/external-parser-validation/README.md) — SOF-ELK and Splunk
   validation harnesses
 - [Architecture](docs/ARCHITECTURE.md) — Generation architecture and ownership contracts
-- [Changelog](CHANGELOG.md) — Release history
+- [Upstream v2.1.2 release notes](https://github.com/Cisco-Talos/EvidenceForge/releases/tag/v2.1.2)
 - [Contributing](CONTRIBUTING.md), [Security](SECURITY.md), and
   [Code of Conduct](CODE_OF_CONDUCT.md) — Project contribution and security policies
-- [Agent Development Conventions](AGENTS.md) — Repository conventions for coding agents
 
 ## Contributing
 
